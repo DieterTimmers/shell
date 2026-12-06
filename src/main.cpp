@@ -38,6 +38,12 @@ int main() {
         std::cout << "> ";
         std::vector<std::string> command_line = read_command();
 
+        if (command_line.size() == 1) {
+            if (command_line[0] == "exit") {
+                break;
+            }
+        }
+
         int pid = fork();
 
         if (pid == 0) {
@@ -49,18 +55,28 @@ int main() {
             args.push_back(nullptr);
 
             execvp(args[0], args.data());
-            char *error = strerror(errno);
             int child_error = errno;
             if (child_error == 2) {
-                std::cerr << "command not found" << '\n';
                 _exit(127);
             }
-            std::cerr << error << '\n';
             _exit(126);
         }
 
-        int *result = {};
-        int childwait = waitpid(pid, result, 0);
+        int result;
+        waitpid(pid, &result, 0);
+        if (WIFEXITED(result)) {
+            int exit_code = WEXITSTATUS(result);
+            if (exit_code == 0) {
+                continue;
+            }
+            if (exit_code == 127) {
+                std::cerr << "command not found" << '\n';
+            } else {
+                std::cerr << "Exit code: " << exit_code << '\n';
+            }
+        } else {
+            std::cerr << "child killed by other process" << '\n';
+        }
     }
 
     return 0;
