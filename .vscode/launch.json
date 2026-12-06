@@ -32,11 +32,11 @@
             "preLaunchTask": "CMake: Build"
         },
         {
-            "name": "Debug shell with E2E input (gdb)",
+            "name": "Debug shell with E2E input, follow child (gdb)",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/shell",
-            "args": ["<", "${workspaceFolder}/tests/e2e/echo_hoi.txt"],
+            "args": ["<", "${workspaceFolder}/tests/e2e/command_not_found.txt"],
             "cwd": "${workspaceFolder}",
             "stopAtEntry": false,
             "externalConsole": false,
@@ -56,6 +56,36 @@
                 {
                     "description": "Keep parent process attached after fork",
                     "text": "-gdb-set detach-on-fork off",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "CMake: Build"
+        },
+        {
+            "name": "Debug shell with E2E input, follow parent (gdb)",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${workspaceFolder}/build/shell",
+            "args": ["<", "${workspaceFolder}/tests/e2e/command_not_found.txt"],
+            "cwd": "${workspaceFolder}",
+            "stopAtEntry": false,
+            "externalConsole": false,
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Follow parent process after fork",
+                    "text": "-gdb-set follow-fork-mode parent",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Detach child process after fork",
+                    "text": "-gdb-set detach-on-fork on",
                     "ignoreFailures": true
                 }
             ],
