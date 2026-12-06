@@ -1,8 +1,10 @@
 import subprocess
 
+from tests.conftest import TEST_COMMANDS_PATH
+
 
 def test_echo_hoi(repo_path):
-    with open(repo_path / "tests/e2e/commands/happy_flow/echo_hoi.txt") as test_file:
+    with open(repo_path / f"{TEST_COMMANDS_PATH}/happy_flow/echo_hoi.txt") as test_file:
         program = repo_path / "build/shell"
         output = subprocess.run(program, capture_output=True, stdin=test_file, check=False)
         
