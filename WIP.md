@@ -33,6 +33,8 @@ Build a simple shell in C++ in four steps. Steps 1 to 3 handle a single command 
 
 - Child killed by a signal: use `WTERMSIG(result)` for the number and optionally `strsignal()` for text; decide what the `else` branch prints. Test with `sleep 100` and `kill -9` from another terminal.
 - Stop on EOF (Ctrl-D): `read_command()` loops forever when `std::cin` runs out of input. `exit` already stops the shell.
+- Before `&&` and `|`: read the whole line first with `std::getline`, then walk over the string with an index. Peeking at `line[i + 1]` then costs nothing, so `&` and `&&` can be told apart. Open: what should the tokenizer return for `ls && echo hoi`?
+- Refactor the reading code to work on a whole line (`std::string` plus index) instead of `std::cin` char by char. Run the e2e tests before and after.
 - E2E tests: pytest in `tests/e2e/`, running `build/shell` with `subprocess.run`. Check exit code, stdout and stderr per input file.
 
 ## Learned so far

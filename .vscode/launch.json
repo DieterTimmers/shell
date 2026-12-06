@@ -66,7 +66,7 @@
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/shell",
-            "args": ["<", "${workspaceFolder}/tests/e2e/command_not_found.txt"],
+            "args": ["<", "${workspaceFolder}/tests/e2e/commands/happy_flow/and.txt"],
             "cwd": "${workspaceFolder}",
             "stopAtEntry": false,
             "externalConsole": false,
