@@ -26,5 +26,16 @@ Build a simple shell in C++ in four steps. Steps 1 to 3 handle a single command 
 
 ## Open questions
 
-- How does the shell stop (for example Ctrl-D or `exit`)? Decide later.
+- Ctrl-D (EOF) as a way to stop: not done yet.
 - Do both sides of a `|` run one after another, or at the same time?
+
+## Next steps
+
+- Child killed by a signal: use `WTERMSIG(result)` for the number and optionally `strsignal()` for text; decide what the `else` branch prints. Test with `sleep 100` and `kill -9` from another terminal.
+- Stop on EOF (Ctrl-D): `read_command()` loops forever when `std::cin` runs out of input. `exit` already stops the shell.
+- E2E tests: pytest in `tests/e2e/`, running `build/shell` with `subprocess.run`. Check exit code, stdout and stderr per input file.
+
+## Learned so far
+
+- `result` 32512 = `0x7f00`: on Linux the exit code sits in bits 8-15; POSIX says use the macros, not bit shifts.
+- With `options = 0` only exited or signaled is possible; `WIFSTOPPED`/`WIFCONTINUED` need `WUNTRACED`/`WCONTINUED` (job control, not in this plan).
