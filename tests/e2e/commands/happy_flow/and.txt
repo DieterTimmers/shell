@@ -1,1 +1,2 @@
 echo hoi && echo doei
+exit

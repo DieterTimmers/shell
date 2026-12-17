@@ -31,6 +31,9 @@ Build a simple shell in C++ in four steps. Steps 1 to 3 handle a single command 
 
 ## Next steps
 
+- `&&` does not work yet: in `main`, a non-zero exit code prints the error but the loop continues with the next command. Test with `false && echo hoi`; decide where the loop must stop.
+- `process_command` has no `return` on the signal path (the `else` branch): undefined behavior. Decide which number a signal-killed child returns.
+- Empty input (only Enter, or a trailing space) makes `interpret_line()` push an empty `word` at the end, so `execvp` gets `""` and prints "command not found". Also, `c == '\n'` can never be true after `std::getline`.
 - Child killed by a signal: use `WTERMSIG(result)` for the number and optionally `strsignal()` for text; decide what the `else` branch prints. Test with `sleep 100` and `kill -9` from another terminal.
 - Stop on EOF (Ctrl-D): `read_command()` loops forever when `std::cin` runs out of input. `exit` already stops the shell.
 - Before `&&` and `|`: read the whole line first with `std::getline`, then walk over the string with an index. Peeking at `line[i + 1]` then costs nothing, so `&` and `&&` can be told apart. Open: what should the tokenizer return for `ls && echo hoi`?
